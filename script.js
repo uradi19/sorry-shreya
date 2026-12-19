@@ -101,23 +101,11 @@ function burstHearts(n = 8) {
 }
 setInterval(() => { if (document.hidden === false && Math.random() < .5) burstHearts(1); }, 2500);
 
-// ---- Music ----
+// ---- Music: starts when "Open Your Surprise" is tapped ----
 const audio = document.getElementById("bgm");
-const musicBtn = document.getElementById("music-btn");
-const musicIcon = document.getElementById("music-icon");
 audio.volume = 0.5;
-function setPlaying(on) {
-  musicIcon.innerHTML = on ? "&#10074;&#10074;" : "&#9654;";
-  musicBtn.classList.toggle("playing", on);
-  musicBtn.setAttribute("aria-label", on ? "Pause music" : "Play music");
-}
-musicBtn.addEventListener("click", () => {
-  if (audio.paused) {
-    audio.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
-  } else {
-    audio.pause();
-    setPlaying(false);
-  }
+document.getElementById("open-btn").addEventListener("click", () => {
+  audio.play().catch(() => {});
 });
 // Browsers block autoplay, so start music on the first tap anywhere.
 document.addEventListener("pointerdown", function startOnce() {
