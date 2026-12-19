@@ -1,6 +1,6 @@
 // ---- Personalise here ----
 const NAME = "Shreya";        // "Hey Shreya..."
-const SIGNER = "Your Name";   // apna naam yahan likho
+const SIGNER = "Adi";   // apna naam yahan likho
 // --------------------------
 
 document.querySelectorAll("[data-name]").forEach(el => el.textContent = NAME);
