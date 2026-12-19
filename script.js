@@ -1,10 +1,17 @@
 // ---- Personalise here ----
-const NAME = "Shreya";        // shown in "Hey Shreya..."
-const SIGNER = "Adi";   // change this to your name (shown in the letter and sign-off)
+const NAME = "Shreya";        // "Hey Shreya..."
+const SIGNER = "Your Name";   // apna naam yahan likho
 // --------------------------
 
 document.querySelectorAll("[data-name]").forEach(el => el.textContent = NAME);
 document.querySelectorAll("[data-signer]").forEach(el => el.textContent = SIGNER);
+
+// ---- Music: starts when "Open Your Surprise" is tapped ----
+const audio = document.getElementById("bgm");
+audio.volume = 0.5;
+document.getElementById("open-btn").addEventListener("click", () => {
+  audio.play().catch(() => {});
+});
 
 // ---- Page navigation ----
 function showPage(id) {
@@ -12,15 +19,9 @@ function showPage(id) {
   const next = document.getElementById(id);
   if (!next || next === current) return;
   if (current) {
-    current.classList.add("leaving");
-    setTimeout(() => {
-      current.classList.remove("active", "leaving");
-      next.classList.add("active");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }, 280);
-  } else {
-    next.classList.add("active");
+    current.classList.remove("active");
   }
+  next.classList.add("active");
   if (id === "p1") resetFlow();
   burstHearts(12);
 }
@@ -46,7 +47,7 @@ function openEnvelope() {
 envelope.addEventListener("click", openEnvelope);
 envelope.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") openEnvelope(); });
 
-// ---- Page 5 options: pick one (toggle) ----
+// ---- Page 5 options: toggle selection ----
 document.querySelectorAll("[data-opt]").forEach(btn =>
   btn.addEventListener("click", () => btn.classList.toggle("picked")));
 
@@ -56,7 +57,7 @@ document.getElementById("need-time").addEventListener("click", () => {
   timeNote.textContent = "Take all the time you need 💛 I'll be right here.";
 });
 
-// ---- Page 7 hug ----
+// ---- Page 7: hug ----
 const hugBtn = document.getElementById("hug-btn");
 const hugNote = document.getElementById("hug-note");
 hugBtn.addEventListener("click", () => {
@@ -99,18 +100,4 @@ function burstHearts(n = 8) {
     setTimeout(() => h.remove(), 4200);
   }
 }
-setInterval(() => { if (document.hidden === false && Math.random() < .5) burstHearts(1); }, 2500);
-
-// ---- Music: starts when "Open Your Surprise" is tapped ----
-const audio = document.getElementById("bgm");
-audio.volume = 0.5;
-document.getElementById("open-btn").addEventListener("click", () => {
-  audio.play().catch(() => {});
-});
-// Browsers block autoplay, so start music on the first tap anywhere.
-document.addEventListener("pointerdown", function startOnce() {
-  document.removeEventListener("pointerdown", startOnce);
-  audio.play().then(() => setPlaying(true)).catch(() => {});
-}, { once: true });
-audio.addEventListener("pause", () => setPlaying(false));
-audio.addEventListener("play", () => setPlaying(true));
+setInterval(() => { if (!document.hidden && Math.random() < .5) burstHearts(1); }, 2500);
