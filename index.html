@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>A Little Surprise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <button id="music-btn" class="music-btn" aria-label="Play music" title="Play / pause music">
+    <span id="music-icon">&#9654;</span>
+  </button>
+
+  <main class="stage">
+    <div class="hearts" id="hearts" aria-hidden="true"></div>
+
+    <!-- Page 1: Intro -->
+    <section class="page active" id="p1">
+      <div class="art bear-art" aria-hidden="true">
+        <svg viewBox="0 0 160 160">
+          <circle cx="40" cy="38" r="16" fill="#c98a5a"/><circle cx="120" cy="38" r="16" fill="#c98a5a"/>
+          <circle cx="80" cy="78" r="48" fill="#d69a6a"/>
+          <ellipse cx="80" cy="96" rx="20" ry="14" fill="#f3d5b5"/>
+          <circle cx="64" cy="70" r="5" fill="#3a2a2a"/><circle cx="96" cy="70" r="5" fill="#3a2a2a"/>
+          <ellipse cx="80" cy="88" rx="6" ry="4.5" fill="#3a2a2a"/>
+          <path d="M80 140 C58 122 52 110 62 104 C70 100 78 106 80 112 C82 106 90 100 98 104 C108 110 102 122 80 140Z" fill="#f06292"/>
+        </svg>
+      </div>
+      <h1 class="script">Hey <span class="name" data-name></span>... 🥺💗</h1>
+      <p class="sub">I made a little something for you. Will you open it?</p>
+      <button class="btn btn-primary" data-go="p2">Open Your Surprise 🎁</button>
+    </section>
+
+    <!-- Page 2: Still mad? -->
+    <section class="page" id="p2">
+      <div class="art bunny-art" aria-hidden="true">
+        <svg viewBox="0 0 160 160">
+          <ellipse cx="62" cy="36" rx="12" ry="30" fill="#fff" stroke="#e5b8c8" stroke-width="2"/>
+          <ellipse cx="98" cy="36" rx="12" ry="30" fill="#fff" stroke="#e5b8c8" stroke-width="2"/>
+          <circle cx="80" cy="88" r="44" fill="#fff" stroke="#e5b8c8" stroke-width="2"/>
+          <circle cx="64" cy="82" r="4" fill="#3a2a2a"/><circle cx="96" cy="82" r="4" fill="#3a2a2a"/>
+          <circle cx="56" cy="96" r="6" fill="#f8a5c2" opacity=".7"/><circle cx="104" cy="96" r="6" fill="#f8a5c2" opacity=".7"/>
+          <path d="M78 96 L82 96 L80 99Z" fill="#f06292"/>
+        </svg>
+        <div class="sign">sorry</div>
+      </div>
+      <h2 class="script">Are You Still<br>Mad at Me? 🥺</h2>
+      <p class="sub">Because someone here has been thinking about you a lot...</p>
+      <div class="btn-row">
+        <button class="btn btn-soft" data-go="p3">Maybe a Little 😔</button>
+        <button class="btn btn-primary" data-go="p3">Tell Me More 😊</button>
+      </div>
+    </section>
+
+    <!-- Page 3: Envelope / letter -->
+    <section class="page" id="p3">
+      <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open envelope">
+        <div class="env-back"></div>
+        <div class="env-paper"><span class="heart-seal">❤</span></div>
+        <div class="env-flap"></div>
+      </div>
+      <h2 class="script env-title">Something I<br>Need to Say...</h2>
+      <div class="letter" id="letter">
+        <p>I know I messed up, and I genuinely am sorry. I never wanted to hurt you. You mean so much to me, and I wish I could take back the moment that made you sad. I can't change what happened, but I can be more thoughtful and try to make things right. 💗</p>
+        <p class="letter-sign">– <span data-signer></span></p>
+      </div>
+      <button class="btn btn-primary" id="more-btn" data-go="p4" disabled>There's More... 💌</button>
+    </section>
+
+    <!-- Page 4: What's special -->
+    <section class="page" id="p4">
+      <div class="polaroids" aria-hidden="true">
+        <div class="pol"><div class="pol-img pa">🧸</div><span>a little memory</span></div>
+        <div class="pol"><div class="pol-img pb">🐰</div><span>us, happy</span></div>
+        <div class="pol"><div class="pol-img pc">🌸</div><span>always</span></div>
+      </div>
+      <h2 class="script">You Know What's<br>Special? 💗</h2>
+      <div class="cards">
+        <div class="pcard pink">
+          <p class="card-hd">That One Time We Couldn't Stop Laughing 😂
+
+          </p>In the English examination you and that moment of us in the restaurant are comming again gain in my mind insted of some topic related to exam. i was in deep thought of you insted of writing the exam . and All these little moments with you. The silly conversations, the inside jokes, and the memories that make ordinary days feel special.</p>
+        <div class="pcard blue">
+          <p class="card-hd">My Favorite Little Memory 🌷</p>
+          <p>The kind of laughing where neither of us could breathe, and we still can't explain why it was so funny.</p>
+        </div>
+        <div class="pcard yellow">
+          <p class="card-hd">A Moment I'll Always Treasure 💗</p>
+          <p>That time you and I were in the lift going up, and then you took my phone right out of my hand at the restaurant while we getting out . and the old days when we talked the whole night, and I still smile when I think about it.</p>
+        </div>
+      </div>
+      <button class="btn btn-primary" data-go="p5">One More Thing... 😊</button>
+    </section>
+
+    <!-- Page 5: I want to do better -->
+    <section class="page" id="p5">
+      <div class="art bear-art small" aria-hidden="true">
+        <svg viewBox="0 0 160 160">
+          <circle cx="40" cy="38" r="16" fill="#c98a5a"/><circle cx="120" cy="38" r="16" fill="#c98a5a"/>
+          <circle cx="80" cy="78" r="48" fill="#d69a6a"/>
+          <ellipse cx="80" cy="96" rx="20" ry="14" fill="#f3d5b5"/>
+          <circle cx="64" cy="70" r="5" fill="#3a2a2a"/><circle cx="96" cy="70" r="5" fill="#3a2a2a"/>
+          <path d="M80 140 C58 122 52 110 62 104 C70 100 78 106 80 112 C82 106 90 100 98 104 C108 110 102 122 80 140Z" fill="#f06292"/>
+        </svg>
+      </div>
+      <h2 class="script">I Want To Do<br>Better 💗</h2>
+      <p class="sub">I'm not promising to be perfect. I'm promising to listen better, understand you more, and put genuine effort into making things right. Your feelings matter to me.</p>
+      <div class="options">
+        <button class="opt" data-opt><b>I'll Listen More 👂</b><span>When you talk, I'll put everything else down and really hear you.</span></button>
+        <button class="opt" data-opt><b>I'll Try To Understand 💕</b><span>Even when it's hard, I'll try to see it from your side first.</span></button>
+        <button class="opt" data-opt><b>I'll Show It Through My Actions 🌹</b><span>Words are easy, so I'll let what I do speak louder.</span></button>
+      </div>
+      <button class="btn btn-primary" data-go="p6">Continue 💌</button>
+    </section>
+
+    <!-- Page 6: Forgive -->
+    <section class="page" id="p6">
+      <div class="art duo-art" aria-hidden="true">
+        <svg viewBox="0 0 200 120">
+          <circle cx="60" cy="50" r="30" fill="#d69a6a"/><circle cx="40" cy="28" r="10" fill="#c98a5a"/><circle cx="80" cy="28" r="10" fill="#c98a5a"/>
+          <ellipse cx="60" cy="62" rx="12" ry="8" fill="#f3d5b5"/>
+          <circle cx="140" cy="50" r="30" fill="#fbf4f7"/><circle cx="120" cy="28" r="10" fill="#fff"/><circle cx="160" cy="28" r="10" fill="#fff"/>
+          <ellipse cx="140" cy="62" rx="12" ry="8" fill="#f8dfe8"/>
+        </svg>
+      </div>
+      <h2 class="script">Can You Forgive<br>Me? 🥺👉👈</h2>
+      <p class="sub">I'm really sorry. Whenever you're ready, I'd love a chance to make you smile again.</p>
+      <div class="btn-row">
+        <button class="btn btn-primary" data-go="p7">Okay, I Forgive You 🥰💕</button>
+        <button class="btn btn-soft" id="need-time">I Need Some Time 😌</button>
+      </div>
+      <p class="note" id="time-note" aria-live="polite"></p>
+    </section>
+
+    <!-- Page 7: Hug -->
+    <section class="page" id="p7">
+      <div class="art duo-art" aria-hidden="true">
+        <svg viewBox="0 0 200 120">
+          <circle cx="60" cy="50" r="30" fill="#d69a6a"/><circle cx="40" cy="28" r="10" fill="#c98a5a"/><circle cx="80" cy="28" r="10" fill="#c98a5a"/>
+          <circle cx="140" cy="50" r="30" fill="#fbf4f7"/><circle cx="120" cy="28" r="10" fill="#fff"/><circle cx="160" cy="28" r="10" fill="#fff"/>
+          <path d="M80 52 Q100 40 120 52" stroke="#f06292" stroke-width="5" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h2 class="script">Sending You The<br>Biggest Hug! 💗🧸</h2>
+      <p class="sub">You mean a lot to me, and I truly mean this. Thank you for hearing me out. No matter what, I hope this little surprise brought even the tiniest smile to your face. 💗</p>
+      <p class="sign-off">With love, <span data-signer></span> 💕</p>
+      <button class="btn btn-primary" id="hug-btn">Sending You A Virtual Hug 🫂</button>
+      <p class="note" id="hug-note" aria-live="polite"></p>
+      <button class="btn btn-ghost" data-go="p1">Start Over</button>
+    </section>
+  </main>
+
+  <audio id="bgm" src="music.mp3" loop preload="auto"></audio>
+  <script src="script.js"></script>
+</body>
+</html>
