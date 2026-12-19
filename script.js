@@ -1,6 +1,6 @@
 // ---- Personalise here ----
-const NAME = "Shreya";        // "Hey Shreya..."
-const SIGNER = "Adi";   // apna naam yahan likho
+const NAME = "Shreya";   // "Hey Shreya..."
+const SIGNER = "Adi";    // letter aur sign-off mein yahi naam aayega
 // --------------------------
 
 document.querySelectorAll("[data-name]").forEach(el => el.textContent = NAME);
@@ -18,9 +18,7 @@ function showPage(id) {
   const current = document.querySelector(".page.active");
   const next = document.getElementById(id);
   if (!next || next === current) return;
-  if (current) {
-    current.classList.remove("active");
-  }
+  if (current) current.classList.remove("active");
   next.classList.add("active");
   if (id === "p1") resetFlow();
   burstHearts(12);
