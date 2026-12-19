@@ -17,9 +17,6 @@ body {
   position: fixed; inset: 0; pointer-events: none;
   background: radial-gradient(circle at 50% 30%, rgba(255,255,255,.55), transparent 60%);
 }
-.music-btn:hover { transform: scale(1.08); }
-.music-btn.playing #music-icon { animation: spin 3s linear infinite; }
-@keyframes spin { to { transform: rotate(360deg); } }
 
 /* Stage */
 .stage {
@@ -41,15 +38,13 @@ body {
 /* Pages & transitions */
 .page {
   position: absolute; inset: 0; width: 100%;
-  padding: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
   opacity: 0; transform: translateY(18px) scale(.98);
   transition: opacity .6s ease, transform .6s ease;
   pointer-events: none;
 }
-.stage { position: relative; }
 .page.active { opacity: 1; transform: none; pointer-events: auto; position: relative; }
 .page:not(.active) { display: none; }
-.page.leaving { opacity: 0; transform: translateY(-14px); transition: opacity .3s, transform .3s; }
 .page.active { animation: pageIn .6s ease both; }
 @keyframes pageIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 
